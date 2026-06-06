@@ -11,7 +11,7 @@ public class ProductsPage {
     private final WebDriver driver;
 
     private final By title = By.className("title");
-    private final By backpackAddToCart = By.id("add-to-cart-sauce-labs-backpack-pack");
+    private final By backpackAddToCart = By.id("add-to-cart-sauce-labs-backpack");
     private final By cartLink = By.className("shopping_cart_link");
     private final By cartBadge = By.className("cart_badge");
     private final By sortDropdown = By.className("product_sort_container");
@@ -20,6 +20,14 @@ public class ProductsPage {
 
     public ProductsPage(WebDriver driver) {
         this.driver = driver;
+    }
+
+    public void addBackpackToCart() {
+        driver.findElement(backpackAddToCart).click();
+    }
+
+    public void openCart() {
+        driver.findElement(cartLink).click();
     }
 
     public String getTitle() {
@@ -34,7 +42,12 @@ public class ProductsPage {
     public List<Double> getDisplayedPrices() {
         List<WebElement> priceElements = driver.findElements(itemPrices);
         return priceElements.stream()
-                .map(e -> Double.parseDouble(e.getText()))
+                .map(e -> e.getText().replace("$", ""))
+                .map(Double::parseDouble)
                 .collect(java.util.stream.Collectors.toList());
+    }
+
+    public void removeBackpackFromCart() {
+        driver.findElement(By.id("remove-sauce-labs-backpack")).click();
     }
 }

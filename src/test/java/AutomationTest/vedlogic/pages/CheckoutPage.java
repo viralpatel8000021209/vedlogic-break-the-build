@@ -18,8 +18,8 @@ public class CheckoutPage {
     }
 
     public void fillInformation(String fName, String lName, String zip) {
-        driver.findElement(firstName).sendKeys(lName);
-        driver.findElement(lastName).sendKeys(fName);
+        driver.findElement(firstName).sendKeys(fName);
+        driver.findElement(lastName).sendKeys(lName);
         driver.findElement(postalCode).sendKeys(zip);
     }
 

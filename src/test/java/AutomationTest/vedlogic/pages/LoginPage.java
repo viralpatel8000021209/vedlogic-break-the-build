@@ -11,7 +11,7 @@ public class LoginPage {
     private final WaitUtils waitUtils;
 
     private final By usernameInput = By.id("user-name");
-    private final By passwordInput = By.id("password1");
+    private final By passwordInput = By.id("password");
     private final By loginButton = By.id("login-button");
 
     public LoginPage(WebDriver driver) {
@@ -44,5 +44,12 @@ public class LoginPage {
         enterUsername(username);
         enterPassword(password);
         clickLogin();
+    }
+
+    private final By errorMessage =
+            By.cssSelector("[data-test='error']");
+
+    public String getErrorMessage() {
+        return driver.findElement(errorMessage).getText();
     }
 }

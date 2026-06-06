@@ -21,4 +21,10 @@ public class CartPage {
         driver.findElement(checkoutButton).click();
     }
 
+    private final By cartItems = By.className("cart_item");
+
+    public int getItemCount() {
+        return driver.findElements(cartItems).size();
+    }
+
 }
